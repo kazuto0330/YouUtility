@@ -9,14 +9,21 @@ class YoutubePlayer {
     /**
      * 【特殊な実装】通常の動画プレイヤーに加え、YouTube Shortsの
      * アクティブなプレイヤー要素（ytd-reel-video-renderer[is-active]内など）も
-     * 優先して取得できるようにフォールバックを持つ検索関数。
+     * 優先して取得できるようにフォールバックを持つ共通検索関数。
      */
-    findPlayer() {
+    static findPlayerElement() {
         const activeShortsPlayer = document.querySelector('ytd-reel-video-renderer[is-active] #movie_player') ||
                                    document.querySelector('ytd-reel-video-renderer[is-active] .html5-video-player') ||
                                    document.querySelector('#shorts-player');
         if (activeShortsPlayer) return activeShortsPlayer;
         return document.querySelector("#movie_player");
+    }
+
+    /**
+     * プレイヤー要素を取得。
+     */
+    findPlayer() {
+        return YoutubePlayer.findPlayerElement();
     }
 
     /**

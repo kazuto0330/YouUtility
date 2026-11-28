@@ -26,13 +26,12 @@ class ResolutionSelector {
             priorityList.push(settings.playlistResolution);
         }
 
-
-        // 3. メインの解像度
+        // 2. メインの解像度
         if (settings.mainResolution) {
             priorityList.push(settings.mainResolution);
         }
 
-        // 4. フォールバックの解像度
+        // 3. フォールバックの解像度
         if (settings.fallbackResolutions && Array.isArray(settings.fallbackResolutions)) {
             priorityList.push(...settings.fallbackResolutions);
         }

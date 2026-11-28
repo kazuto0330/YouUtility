@@ -1,73 +1,11 @@
-const DEFAULT_SETTINGS = {
-  isPinned: true,
-  position: 'top-right',
-  size: 500,
-  theme: 'system',
-  pinMode: 'corner',
-  freePosition: { top: 100, left: 100 },
-  autoResolution: false,
-  mainResolution: 'hd1080',
-  fallbackResolutions: ['hd720', 'large'],
-  playlistResolution: 'hd720',
-  enablePlaylistResolution: false
-};
-
-const TRANSLATIONS = {
-  en: {
-    general: 'General',
-    language: 'Language',
-    theme: 'Theme',
-    themeSystem: 'System Default',
-    themeLight: 'Light',
-    themeDark: 'Dark',
-    playerAppearance: 'Mini Video Player',
-    position: 'Position',
-    size: 'Size (Width in px)',
-    pinMode: 'Pin Mode',
-    modeCorner: 'Corner',
-    modeFree: 'Free Position',
-    currentPosition: 'Current Position',
-    resolutionSettings: 'Resolution',
-    mainResolution: 'Main Resolution',
-    fallbackResolutions: 'Fallback Resolutions (Priority order)',
-    playlistResolution: 'Playlist Resolution'
-  },
-  ja: {
-    general: '一般',
-    language: '言語',
-    theme: 'テーマ',
-    themeSystem: 'システム設定',
-    themeLight: 'ライト',
-    themeDark: 'ダーク',
-    playerAppearance: 'ミニ動画プレイヤー',
-    position: '位置',
-    size: 'サイズ (幅 px)',
-    pinMode: '固定モード',
-    modeCorner: '端に固定',
-    modeFree: '自由な位置',
-    currentPosition: '現在の座標',
-    resolutionSettings: '解像度',
-    mainResolution: 'メインの解像度',
-    fallbackResolutions: 'フォールバック解像度 (優先順)',
-    playlistResolution: 'リスト再生時の解像度'
-  }
-};
-
-const RES_LABELS = {
-  'hd2160': '2160p (4K)',
-  'hd1440': '1440p (2K)',
-  'hd1080': '1080p (HD)',
-  'hd720': '720p (HD)',
-  'large': '480p',
-  'medium': '360p',
-  'small': '240p',
-  'tiny': '144p'
-};
+/**
+ * @fileoverview YouUtility オプション設定画面のUI制御スクリプト
+ */
 
 let currentFallbackList = [];
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Elements
+  // DOM要素の参照取得
   const pinToggle = document.getElementById('pin-toggle');
   const langSelect = document.getElementById('lang-select');
   const themeSelect = document.getElementById('theme-select');
@@ -91,8 +29,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const addResSelect = document.getElementById('add-res-select');
   const addResBtn = document.getElementById('add-res-btn');
 
-  // Load Settings
-  chrome.storage.local.get(['isPinned', 'position', 'size', 'theme', 'lang', 'pinMode', 'freePosition', 'autoResolution', 'mainResolution', 'fallbackResolutions', 'playlistResolution', 'enablePlaylistResolution'], (result) => {
+  // 設定のロードとUI初期化
+  chrome.storage.local.get([
+    'isPinned', 'position', 'size', 'theme', 'lang', 'pinMode',
+    'freePosition', 'autoResolution', 'mainResolution', 'fallbackResolutions',
+    'playlistResolution', 'enablePlaylistResolution'
+  ], (result) => {
     let lang = result.lang;
     if (!lang) {
       const browserLang = navigator.language || navigator.userLanguage; 
@@ -100,8 +42,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const settings = { ...DEFAULT_SETTINGS, lang, ...result };
-    if (!result.lang) chrome.storage.local.set({ lang });
+    if (!result.lang) {
+      chrome.storage.local.set({ lang });
+    }
     
+    // 一般・ミニプレイヤー設定のUI反映
     pinToggle.checked = settings.isPinned;
     langSelect.value = settings.lang;
     themeSelect.value = settings.theme;
@@ -110,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updatePositionUI(settings.position);
     updateModeUI(settings.pinMode, settings.freePosition);
 
-    // Resolution UI
+    // 解像度設定のUI反映
     autoResToggle.checked = settings.autoResolution;
     mainResSelect.value = settings.mainResolution;
     
@@ -125,24 +70,27 @@ document.addEventListener('DOMContentLoaded', () => {
     applyLanguage(settings.lang);
   });
 
-  // Event Listeners
+  // イベントリスナーの登録
   pinToggle.addEventListener('change', () => saveAndSync({ isPinned: pinToggle.checked }));
+  
   langSelect.addEventListener('change', () => {
     applyLanguage(langSelect.value);
     saveAndSync({ lang: langSelect.value });
   });
+
   themeSelect.addEventListener('change', () => {
     applyTheme(themeSelect.value);
     saveAndSync({ theme: themeSelect.value });
   });
 
   sizeInput.addEventListener('change', () => {
-    const val = parseInt(sizeInput.value);
+    const val = parseInt(sizeInput.value, 10);
     sizeSlider.value = val;
     saveAndSync({ size: val });
   });
+
   sizeSlider.addEventListener('input', () => {
-    const val = parseInt(sizeSlider.value);
+    const val = parseInt(sizeSlider.value, 10);
     sizeInput.value = val;
     saveAndSync({ size: val });
   });
@@ -158,22 +106,30 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const mode = btn.dataset.mode;
       chrome.storage.local.get(['freePosition'], (res) => {
-          const fp = res.freePosition || DEFAULT_SETTINGS.freePosition;
-          updateModeUI(mode, fp);
-          saveAndSync({ pinMode: mode });
+        const fp = res.freePosition || DEFAULT_SETTINGS.freePosition;
+        updateModeUI(mode, fp);
+        saveAndSync({ pinMode: mode });
       });
     });
   });
 
-  // Resolution Listeners
+  // 解像度設定イベント
   autoResToggle.addEventListener('change', () => {
     updateResolutionUI(autoResToggle.checked);
     saveAndSync({ autoResolution: autoResToggle.checked });
   });
-  mainResSelect.addEventListener('change', () => saveAndSync({ mainResolution: mainResSelect.value }));
+
+  mainResSelect.addEventListener('change', () => {
+    saveAndSync({ mainResolution: mainResSelect.value });
+  });
   
-  playlistResToggle.addEventListener('change', () => saveAndSync({ enablePlaylistResolution: playlistResToggle.checked }));
-  playlistResSelect.addEventListener('change', () => saveAndSync({ playlistResolution: playlistResSelect.value }));
+  playlistResToggle.addEventListener('change', () => {
+    saveAndSync({ enablePlaylistResolution: playlistResToggle.checked });
+  });
+
+  playlistResSelect.addEventListener('change', () => {
+    saveAndSync({ playlistResolution: playlistResSelect.value });
+  });
 
   addResBtn.addEventListener('click', () => {
     const res = addResSelect.value;
@@ -184,6 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // フォールバックリストの描画
   function renderFallbackList() {
     fallbackResList.innerHTML = '';
     currentFallbackList.forEach((res, index) => {
@@ -206,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
         saveAndSync({ fallbackResolutions: currentFallbackList });
       });
 
-      // Drag and Drop Events
+      // ドラッグ＆ドロップ並び替えイベント
       item.addEventListener('dragstart', handleDragStart);
       item.addEventListener('dragover', handleDragOver);
       item.addEventListener('drop', handleDrop);
@@ -217,6 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // ドラッグ＆ドロップハンドラー
   let dragSourceItem = null;
 
   function handleDragStart(e) {
@@ -236,8 +194,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.stopPropagation) e.stopPropagation();
     
     if (dragSourceItem !== this) {
-      const fromIndex = parseInt(dragSourceItem.dataset.index);
-      const toIndex = parseInt(this.dataset.index);
+      const fromIndex = parseInt(dragSourceItem.dataset.index, 10);
+      const toIndex = parseInt(this.dataset.index, 10);
       
       const movedItem = currentFallbackList.splice(fromIndex, 1)[0];
       currentFallbackList.splice(toIndex, 0, movedItem);
@@ -253,33 +211,44 @@ document.addEventListener('DOMContentLoaded', () => {
     dragSourceItem = null;
   }
 
+  // UI状態更新ヘルパー関数群
   function updateResolutionUI(enabled) {
-    if (enabled) resSettingsContent.classList.remove('disabled');
-    else resSettingsContent.classList.add('disabled');
+    if (enabled) {
+      resSettingsContent.classList.remove('disabled');
+    } else {
+      resSettingsContent.classList.add('disabled');
+    }
   }
 
   function updatePositionUI(position) {
     posBtns.forEach(btn => {
-      if (btn.dataset.pos === position) btn.classList.add('active');
-      else btn.classList.remove('active');
+      if (btn.dataset.pos === position) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
     });
   }
 
   function updateModeUI(mode, freePosition) {
     modeBtns.forEach(btn => {
-      if (btn.dataset.mode === mode) btn.classList.add('active');
-      else btn.classList.remove('active');
+      if (btn.dataset.mode === mode) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
     });
+
     if (mode === 'free') {
-        positionGrid.style.display = 'none';
-        freeCoordsDisplay.style.display = 'block';
-        if (freePosition) {
-            coordX.textContent = Math.round(freePosition.left);
-            coordY.textContent = Math.round(freePosition.top);
-        }
+      positionGrid.style.display = 'none';
+      freeCoordsDisplay.style.display = 'block';
+      if (freePosition) {
+        coordX.textContent = Math.round(freePosition.left);
+        coordY.textContent = Math.round(freePosition.top);
+      }
     } else {
-        positionGrid.style.display = 'grid';
-        freeCoordsDisplay.style.display = 'none';
+      positionGrid.style.display = 'grid';
+      freeCoordsDisplay.style.display = 'none';
     }
   }
 
@@ -288,17 +257,23 @@ document.addEventListener('DOMContentLoaded', () => {
     if (theme === 'system') {
       const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       body.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    } else body.setAttribute('data-theme', theme);
+    } else {
+      body.setAttribute('data-theme', theme);
+    }
   }
 
   function applyLanguage(lang) {
-    const texts = TRANSLATIONS[lang] || TRANSLATIONS['en'];
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
-      if (texts[key]) el.textContent = texts[key];
+      const text = getTranslation(lang, key);
+      if (text) el.textContent = text;
     });
   }
 
+  /**
+   * 設定値をstorageに保存し、YouTubeタブへブロードキャスト
+   * @param {Object} data 
+   */
   function saveAndSync(data) {
     chrome.storage.local.set(data);
     chrome.tabs.query({ url: "*://www.youtube.com/*" }, (tabs) => {
