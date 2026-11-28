@@ -83,7 +83,8 @@ class YoutubePlayer {
      * 現在プレイリスト再生中であるか判定。
      */
     isPlaylist() {
-        return window.location.href.includes("list=");
+        const urlParams = new URLSearchParams(window.location.search);
+        return Boolean(urlParams.get('list'));
     }
 
     /**
@@ -115,28 +116,13 @@ class YoutubePlayer {
                 this.player.setPlaybackQuality(target);
             }
 
-            this.updateLocalStorageQuality(target);
+            // 【特殊な実装】localStorage['yt-player-quality'] は同一オリジン（www.youtube.com）の
+            // 全タブ間で共有されており、ここに書き込むと別タブへ storage イベントが発火して
+            // プレイリスト用解像度などが通常動画タブに干渉するため、意図的に書き換えない。
             return true;
         } catch (e) {
             console.warn("YouUtility: Failed to apply resolution API", e);
             return false;
-        }
-    }
-
-    /**
-     * 【特殊な実装】YouTubeが次回読み込み時に同じ画質を選択しやすくするため、
-     * ローカルストレージ内のYouTubeプレイヤー設定を直接書き換えるハック処理。
-     */
-    updateLocalStorageQuality(target) {
-        try {
-            const rawConfig = localStorage.getItem('yt-player-quality');
-            const ytConfig = rawConfig ? JSON.parse(rawConfig) : {};
-            ytConfig.data = target;
-            ytConfig.expiration = Date.now() + 24 * 60 * 60 * 1000;
-            ytConfig.creation = Date.now();
-            localStorage.setItem('yt-player-quality', JSON.stringify(ytConfig));
-        } catch (e) {
-            console.warn("YouUtility: Failed to update localStorage 'yt-player-quality'", e);
         }
     }
 }
