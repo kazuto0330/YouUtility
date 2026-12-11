@@ -80,6 +80,8 @@ class DragResizeController {
    */
   onMouseDown(e) {
     if (!this.playerElement) return;
+    // 左クリック以外（右クリックによるコンテキストメニュー操作等）ではドラッグ・リサイズを開始しない
+    if (e.button !== 0) return;
 
     if (e.target.classList.contains('you-utility-resize-handle')) {
       this.dragData.isResizing = true;
