@@ -89,14 +89,18 @@
     getSettings: () => currentSettings
   });
 
+  // おすすめショート動画シェルフのドラッグ操作コントローラー
+  const shortsShelfDragController = new ShortsShelfDragController();
+
   // 初期ロード時の設定読み込み
   chrome.storage.local.get([
     'isPinned', 'position', 'size', 'theme', 'lang', 'pinMode',
     'freePosition', 'autoResolution', 'mainResolution', 'fallbackResolutions',
-    'playlistResolution', 'enablePlaylistResolution'
+    'playlistResolution', 'enablePlaylistResolution', 'enableShortsShelfDrag'
   ], (result) => {
     currentSettings = { ...DEFAULT_SETTINGS, ...result };
     pinManager.applySettings(currentSettings);
+    shortsShelfDragController.setEnabled(currentSettings.enableShortsShelfDrag);
     syncSettingsToMainWorld(currentSettings);
 
     setTimeout(() => {
@@ -109,6 +113,7 @@
     if (request.action === "updateSettings") {
       currentSettings = { ...currentSettings, ...request.settings };
       pinManager.applySettings(currentSettings);
+      shortsShelfDragController.setEnabled(currentSettings.enableShortsShelfDrag);
       syncSettingsToMainWorld(currentSettings);
 
       if (!currentSettings.isPinned) {

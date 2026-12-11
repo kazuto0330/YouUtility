@@ -12,123 +12,85 @@
       <h1>YouUtility Setting</h1>
     </header>
 
-    <main>
-      <section class="card">
-        <h2 data-i18n="general">General</h2>
-        
-        <div class="setting-row">
-          <label data-i18n="language">Language</label>
-          <select id="lang-select">
-            <option value="en">English</option>
-            <option value="ja">日本語</option>
-          </select>
-        </div>
-
-        <div class="setting-row">
-          <label data-i18n="theme">Theme</label>
-          <select id="theme-select">
-            <option value="system" data-i18n="themeSystem">System Default</option>
-            <option value="light" data-i18n="themeLight">Light</option>
-            <option value="dark" data-i18n="themeDark">Dark</option>
-          </select>
-        </div>
-      </section>
-
-      <section class="card">
-        <div class="section-header">
-          <h2 data-i18n="playerAppearance">Mini Video Player Settings</h2>
-          <label class="switch">
-            <input type="checkbox" id="pin-toggle">
-            <span class="slider round"></span>
-          </label>
-        </div>
-        
-        <div class="setting-group">
-          <label data-i18n="pinMode">Pin Mode</label>
-          <div class="mode-select">
-            <button class="mode-btn" data-mode="corner" data-i18n="modeCorner">Corner</button>
-            <button class="mode-btn" data-mode="free" data-i18n="modeFree">Free Position</button>
-          </div>
-        </div>
-
-        <div class="setting-group" id="position-setting">
-          <label data-i18n="position">Position</label>
-          <div class="position-grid" id="position-grid">
-            <button class="pos-btn" data-pos="top-left" aria-label="Top Left"></button>
-            <button class="pos-btn" data-pos="top-right" aria-label="Top Right"></button>
-            <button class="pos-btn" data-pos="bottom-left" aria-label="Bottom Left"></button>
-            <button class="pos-btn" data-pos="bottom-right" aria-label="Bottom Right"></button>
-          </div>
-          <div id="free-coords-display" class="coords-display" style="display: none;">
-            <p><span data-i18n="currentPosition">Current Position:</span></p>
-            <p>X: <span id="coord-x">0</span>px, Y: <span id="coord-y">0</span>px</p>
-          </div>
-        </div>
-
-        <div class="setting-group">
-          <label for="size-input" data-i18n="size">Size (Width in px)</label>
-          <div class="input-wrapper">
-            <input type="number" id="size-input" min="200" max="1000" step="10">
-            <span>px</span>
-          </div>
-          <input type="range" id="size-slider" min="200" max="1000" step="10">
-        </div>
-      </section>
-
-      <section class="card">
-        <div class="section-header">
-          <h2 data-i18n="resolutionSettings">Resolution Settings</h2>
-          <label class="switch">
-            <input type="checkbox" id="auto-res-toggle">
-            <span class="slider round"></span>
-          </label>
-        </div>
-
-        <div class="setting-group" id="res-settings-content">
+    <main class="settings-grid">
+      <div class="settings-column">
+        <section class="card">
+          <h2 data-i18n="general">General</h2>
+          
           <div class="setting-row">
-            <label data-i18n="mainResolution">Main Resolution</label>
-            <select id="main-res-select">
-              <option value="hd2160">2160p (4K)</option>
-              <option value="hd1440">1440p (2K)</option>
-              <option value="hd1080">1080p (HD)</option>
-              <option value="hd720">720p (HD)</option>
-              <option value="large">480p</option>
-              <option value="medium">360p</option>
-              <option value="small">240p</option>
-              <option value="tiny">144p</option>
+            <label data-i18n="language">Language</label>
+            <select id="lang-select">
+              <option value="en">English</option>
+              <option value="ja">日本語</option>
             </select>
           </div>
 
+          <div class="setting-row">
+            <label data-i18n="theme">Theme</label>
+            <select id="theme-select">
+              <option value="system" data-i18n="themeSystem">System Default</option>
+              <option value="light" data-i18n="themeLight">Light</option>
+              <option value="dark" data-i18n="themeDark">Dark</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2 data-i18n="playerAppearance">Mini Video Player Settings</h2>
+            <label class="switch">
+              <input type="checkbox" id="pin-toggle">
+              <span class="slider round"></span>
+            </label>
+          </div>
+          
           <div class="setting-group">
-            <label data-i18n="fallbackResolutions">Fallback Resolutions (Priority order)</label>
-            <div class="fallback-container">
-              <div id="fallback-res-list" class="fallback-list-dynamic">
-                <!-- Items will be added here dynamically -->
-              </div>
-              <div class="add-fallback-row">
-                <select id="add-res-select">
-                  <option value="hd2160">2160p (4K)</option>
-                  <option value="hd1440">1440p (2K)</option>
-                  <option value="hd1080">1080p (HD)</option>
-                  <option value="hd720">720p (HD)</option>
-                  <option value="large">480p</option>
-                  <option value="medium">360p</option>
-                  <option value="small">240p</option>
-                  <option value="tiny">144p</option>
-                </select>
-                <button id="add-res-btn" class="add-btn">+</button>
-              </div>
+            <label data-i18n="pinMode">Pin Mode</label>
+            <div class="mode-select">
+              <button class="mode-btn" data-mode="corner" data-i18n="modeCorner">Corner</button>
+              <button class="mode-btn" data-mode="free" data-i18n="modeFree">Free Position</button>
             </div>
           </div>
 
-          <div class="setting-row">
-            <label data-i18n="playlistResolution">Playlist Resolution</label>
+          <div class="setting-group" id="position-setting">
+            <label data-i18n="position">Position</label>
+            <div class="position-grid" id="position-grid">
+              <button class="pos-btn" data-pos="top-left" aria-label="Top Left"></button>
+              <button class="pos-btn" data-pos="top-right" aria-label="Top Right"></button>
+              <button class="pos-btn" data-pos="bottom-left" aria-label="Bottom Left"></button>
+              <button class="pos-btn" data-pos="bottom-right" aria-label="Bottom Right"></button>
+            </div>
+            <div id="free-coords-display" class="coords-display" style="display: none;">
+              <p><span data-i18n="currentPosition">Current Position:</span></p>
+              <p>X: <span id="coord-x">0</span>px, Y: <span id="coord-y">0</span>px</p>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label for="size-input" data-i18n="size">Size (Width in px)</label>
             <div class="input-wrapper">
-              <label class="switch small">
-                <input type="checkbox" id="playlist-res-toggle">
-                <span class="slider round"></span>
-              </label>
-              <select id="playlist-res-select">
+              <input type="number" id="size-input" min="200" max="1000" step="10">
+              <span>px</span>
+            </div>
+            <input type="range" id="size-slider" min="200" max="1000" step="10">
+          </div>
+        </section>
+      </div>
+
+      <div class="settings-column">
+        <section class="card">
+          <div class="section-header">
+            <h2 data-i18n="resolutionSettings">Resolution Settings</h2>
+            <label class="switch">
+              <input type="checkbox" id="auto-res-toggle">
+              <span class="slider round"></span>
+            </label>
+          </div>
+
+          <div class="setting-group" id="res-settings-content">
+            <div class="setting-row">
+              <label data-i18n="mainResolution">Main Resolution</label>
+              <select id="main-res-select">
                 <option value="hd2160">2160p (4K)</option>
                 <option value="hd1440">1440p (2K)</option>
                 <option value="hd1080">1080p (HD)</option>
@@ -139,11 +101,64 @@
                 <option value="tiny">144p</option>
               </select>
             </div>
+
+            <div class="setting-group">
+              <label data-i18n="fallbackResolutions">Fallback Resolutions (Priority order)</label>
+              <div class="fallback-container">
+                <div id="fallback-res-list" class="fallback-list-dynamic">
+                  <!-- Items will be added here dynamically -->
+                </div>
+                <div class="add-fallback-row">
+                  <select id="add-res-select">
+                    <option value="hd2160">2160p (4K)</option>
+                    <option value="hd1440">1440p (2K)</option>
+                    <option value="hd1080">1080p (HD)</option>
+                    <option value="hd720">720p (HD)</option>
+                    <option value="large">480p</option>
+                    <option value="medium">360p</option>
+                    <option value="small">240p</option>
+                    <option value="tiny">144p</option>
+                  </select>
+                  <button id="add-res-btn" class="add-btn">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <label data-i18n="playlistResolution">Playlist Resolution</label>
+              <div class="input-wrapper">
+                <label class="switch small">
+                  <input type="checkbox" id="playlist-res-toggle">
+                  <span class="slider round"></span>
+                </label>
+                <select id="playlist-res-select">
+                  <option value="hd2160">2160p (4K)</option>
+                  <option value="hd1440">1440p (2K)</option>
+                  <option value="hd1080">1080p (HD)</option>
+                  <option value="hd720">720p (HD)</option>
+                  <option value="large">480p</option>
+                  <option value="medium">360p</option>
+                  <option value="small">240p</option>
+                  <option value="tiny">144p</option>
+                </select>
+              </div>
+            </div>
           </div>
+        </section>
 
+        <section class="card">
+          <h2 data-i18n="shortsShelfSettings">Shorts Shelf</h2>
 
-        </div>
-      </section>
+          <div class="setting-row">
+            <label for="shorts-shelf-drag-toggle" data-i18n="shortsShelfDrag">Drag to Scroll Recommended Shorts</label>
+            <label class="switch">
+              <input type="checkbox" id="shorts-shelf-drag-toggle">
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <p class="setting-description" data-i18n="shortsShelfDragDesc">Hold left-click and drag left/right on the recommended Shorts shelf on watch pages to flip pages.</p>
+        </section>
+      </div>
     </main>
   </div>
   <script src="shared/constants.js"></script>

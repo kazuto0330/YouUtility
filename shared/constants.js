@@ -22,7 +22,10 @@ const DEFAULT_SETTINGS = {
   mainResolution: 'hd1080',
   fallbackResolutions: ['hd720', 'large'],
   playlistResolution: 'hd720',
-  enablePlaylistResolution: false
+  enablePlaylistResolution: false,
+
+  // ショート動画エリア設定
+  enableShortsShelfDrag: true
 };
 
 /**

@@ -28,12 +28,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const fallbackResList = document.getElementById('fallback-res-list');
   const addResSelect = document.getElementById('add-res-select');
   const addResBtn = document.getElementById('add-res-btn');
+  const shortsShelfDragToggle = document.getElementById('shorts-shelf-drag-toggle');
 
   // 設定のロードとUI初期化
   chrome.storage.local.get([
     'isPinned', 'position', 'size', 'theme', 'lang', 'pinMode',
     'freePosition', 'autoResolution', 'mainResolution', 'fallbackResolutions',
-    'playlistResolution', 'enablePlaylistResolution'
+    'playlistResolution', 'enablePlaylistResolution', 'enableShortsShelfDrag'
   ], (result) => {
     let lang = result.lang;
     if (!lang) {
@@ -65,6 +66,9 @@ document.addEventListener('DOMContentLoaded', () => {
     currentFallbackList = settings.fallbackResolutions || [];
     renderFallbackList();
     updateResolutionUI(settings.autoResolution);
+
+    // ショート動画エリア設定のUI反映
+    shortsShelfDragToggle.checked = settings.enableShortsShelfDrag;
     
     applyTheme(settings.theme);
     applyLanguage(settings.lang);
@@ -129,6 +133,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   playlistResSelect.addEventListener('change', () => {
     saveAndSync({ playlistResolution: playlistResSelect.value });
+  });
+
+  // ショート動画エリア設定イベント
+  shortsShelfDragToggle.addEventListener('change', () => {
+    saveAndSync({ enableShortsShelfDrag: shortsShelfDragToggle.checked });
   });
 
   addResBtn.addEventListener('click', () => {

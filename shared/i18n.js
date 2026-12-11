@@ -22,6 +22,9 @@ const TRANSLATIONS = {
     mainResolution: 'Main Resolution',
     fallbackResolutions: 'Fallback Resolutions (Priority order)',
     playlistResolution: 'Playlist Resolution',
+    shortsShelfSettings: 'Shorts Shelf',
+    shortsShelfDrag: 'Drag to Scroll Recommended Shorts',
+    shortsShelfDragDesc: 'Hold left-click and drag left/right on the recommended Shorts shelf on watch pages to flip pages.',
 
     // ミニプレイヤー内コントロール
     save: 'Save Settings',
@@ -49,6 +52,9 @@ const TRANSLATIONS = {
     mainResolution: 'メインの解像度',
     fallbackResolutions: 'フォールバック解像度 (優先順)',
     playlistResolution: 'リスト再生時の解像度',
+    shortsShelfSettings: 'ショート動画エリア',
+    shortsShelfDrag: 'おすすめショート動画のドラッグ操作',
+    shortsShelfDragDesc: '動画視聴ページの「次に見る」内ショート動画上で左クリック長押し＆左右ドラッグするとページ送りできます。',
 
     // ミニプレイヤー内コントロール
     save: '設定を保存',

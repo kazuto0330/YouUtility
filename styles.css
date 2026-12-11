@@ -181,3 +181,19 @@
 .you-utility-pinned .ytp-progress-bar-container {
     cursor: pointer !important;
 }
+
+/* Shorts Shelf Drag Scroll */
+html.you-utility-shorts-drag-enabled #secondary ytd-reel-shelf-renderer #items,
+html.you-utility-shorts-drag-enabled #related ytd-reel-shelf-renderer #items,
+html.you-utility-shorts-drag-enabled #secondary grid-shelf-view-model .ytGridShelfViewModelGridShelfRow,
+html.you-utility-shorts-drag-enabled #related grid-shelf-view-model .ytGridShelfViewModelGridShelfRow {
+  cursor: grab;
+}
+
+.you-utility-shorts-dragging,
+.you-utility-shorts-dragging *,
+html.you-utility-shorts-dragging-global,
+html.you-utility-shorts-dragging-global * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
